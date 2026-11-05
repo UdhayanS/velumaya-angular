@@ -11,10 +11,10 @@ export const SITE = {
   linkedin: 'https://www.linkedin.com/company/velumaya-logistics/',
   // TODO: the old site only had a UAE (+971) number. Add the Saudi number here, e.g. '+966 5X XXX XXXX'.
   phone: '' as string,
-  city: 'Riyadh',
+  city: 'Dammam',
   country: 'Saudi Arabia',
-  location: 'Riyadh, Saudi Arabia',
-  mapQuery: 'Riyadh, Saudi Arabia',
+  location: 'Dammam, Saudi Arabia',
+  mapQuery: 'Dammam, Saudi Arabia',
   year: new Date().getFullYear(),
 };
 
