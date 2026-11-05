@@ -33,6 +33,10 @@ const PATHS: Record<string, string> = {
   target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
   linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.5v.01M12 17v-6M12 13.5c0-1.6 1-2.5 2.2-2.5s1.8 1 1.8 2.5V17"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  wind: '<path d="M9.5 2A4.5 4.5 0 0114 6.5c0 2.5-2 4.5-4.5 4.5H2M15.5 7A4.5 4.5 0 0120 11.5c0 2.5-2 4.5-4.5 4.5H2M12 16a4 4 0 010 8"/>',
+  crane: '<path d="M4 21V10M4 10l14-7M4 10l3-1M18 3v7M18 10H8M12 10v5M9 15h6M10 21h4M12 15v6"/>',
+  warehouse: '<path d="M2 20V9l10-6 10 6v11H2z"/><path d="M8 20v-8h8v8M12 20v-4"/>',
+  jack: '<path d="M4 20h16M8 20v-4h8v4M6 16v-3h12v3M7 13V9h10v4M9 9V5h6v4M12 5V2"/>',
 };
 
 @Component({

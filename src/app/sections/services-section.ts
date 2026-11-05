@@ -4,7 +4,7 @@ import { SERVICES } from '../data/site.data';
 import { Icon } from '../shared/icon';
 import { Reveal } from '../shared/reveal';
 
-/** Template "featured places" cards on a grey band, used for the four services. */
+/** Template "featured places" cards on a grey band, used for the eight services. */
 @Component({
   selector: 'app-services-section',
   imports: [RouterLink, Icon, Reveal],
@@ -15,7 +15,7 @@ import { Reveal } from '../shared/reveal';
         <div class="section-heading">
           <span>What We Do</span>
           <h2>Our Services</h2>
-          <p>Reliable logistics and manpower solutions designed for business efficiency</p>
+          <p>End-to-end logistics, heavy lift, freight, and infrastructure solutions for every challenge</p>
         </div>
         <div class="grid grid-4">
           @for (s of items; track s.num; let i = $index) {
