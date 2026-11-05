@@ -32,7 +32,7 @@ export class App {
       let r = router.routerState.snapshot.root;
       while (r.firstChild) r = r.firstChild;
       const path = e.urlAfterRedirects.split(/[?#]/)[0];
-      seo.update(path, r.title ?? 'Velumaya Logistics LLC', (r.data['description'] as string) ?? '');
+      seo.update(path, r.title ?? 'Velumaya Logistics Company', (r.data['description'] as string) ?? '');
     });
   }
 

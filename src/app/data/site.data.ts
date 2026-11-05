@@ -4,7 +4,7 @@
  */
 
 export const SITE = {
-  name: 'Velumaya Logistics LLC',
+  name: 'Velumaya Logistics Company',
   brand: 'Velu Maya',
   url: 'https://www.velumaya.com',
   email: 'info@velumaya.com',
@@ -34,9 +34,9 @@ export const HERO = {
 
 export const ABOUT = {
   eyebrow: 'About Us',
-  title: 'About Velumaya Logistics LLC',
+  title: 'About Velumaya Logistics Company',
   paragraphs: [
-    'Velumaya Logistics LLC is a Saudi Arabia-based logistics and manpower consulting company committed to helping businesses operate efficiently and scale with confidence. We partner with organizations across the Kingdom to deliver dependable logistics support and workforce solutions tailored to real operational needs.',
+    'Velumaya Logistics Company is a Saudi Arabia-based logistics and manpower consulting company committed to helping businesses operate efficiently and scale with confidence. We partner with organizations across the Kingdom to deliver dependable logistics support and workforce solutions tailored to real operational needs.',
     'With a strong understanding of Saudi regulations and industry practices, we provide services that are practical, compliant, and results-driven.',
   ],
   badge: 'Saudi Arabia',
@@ -145,7 +145,7 @@ export const TEAM = {
 
 export const FAQS = [
   {
-    q: 'What services does Velumaya Logistics LLC provide?',
+    q: 'What services does Velumaya Logistics Company provide?',
     a: 'We provide professional logistics services and manpower consulting solutions to businesses across Saudi Arabia. Our offerings include transportation coordination, logistics planning, supply chain support, and workforce management.',
   },
   {
@@ -176,7 +176,7 @@ export const CONTACT = {
   eyebrow: 'Get In Touch',
   title: 'Contact Us',
   subtitle: "Let's discuss your logistics and manpower requirements",
-  text: 'Velumaya Logistics LLC is here to support your business with reliable logistics services and professional manpower consulting solutions. Reach out to us using the form, and our team will respond promptly.',
+  text: 'Velumaya Logistics Company is here to support your business with reliable logistics services and professional manpower consulting solutions. Reach out to us using the form, and our team will respond promptly.',
 };
 
 export const ENQUIRY_TYPES = ['Logistics Solutions', 'Manpower Consulting', 'Transportation Support', 'Operational Consulting', 'Other'];

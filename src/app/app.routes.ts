@@ -4,14 +4,14 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
-    title: 'Velumaya Logistics LLC | Logistics & Manpower in Saudi Arabia',
-    data: { description: 'Velumaya Logistics LLC delivers reliable logistics, transportation and manpower consulting to businesses across Saudi Arabia, from Riyadh to Jeddah and Dammam.' },
+    title: 'Velumaya Logistics Company | Logistics & Manpower in Saudi Arabia',
+    data: { description: 'Velumaya Logistics Company delivers reliable logistics, transportation and manpower consulting to businesses across Saudi Arabia, from Riyadh to Jeddah and Dammam.' },
     loadComponent: () => import('./pages/home').then((m) => m.Home),
   },
   {
     path: 'about',
-    title: 'About Us | Velumaya Logistics LLC, Saudi Arabia',
-    data: { description: 'Learn about Velumaya Logistics LLC, a Saudi Arabia-based logistics and manpower consulting company delivering practical, compliant and results-driven solutions.' },
+    title: 'About Us | Velumaya Logistics Company, Saudi Arabia',
+    data: { description: 'Learn about Velumaya Logistics Company, a Saudi Arabia-based logistics and manpower consulting company delivering practical, compliant and results-driven solutions.' },
     loadComponent: () => import('./pages/about').then((m) => m.About),
   },
   {
@@ -22,20 +22,20 @@ export const routes: Routes = [
   },
   {
     path: 'team',
-    title: 'Our Team | Velumaya Logistics LLC',
-    data: { description: 'Meet the leadership behind Velumaya Logistics LLC, a Saudi Arabia logistics and manpower consulting company led by founder Sabariganth Raja.' },
+    title: 'Our Team | Velumaya Logistics Company',
+    data: { description: 'Meet the leadership behind Velumaya Logistics Company, a Saudi Arabia logistics and manpower consulting company led by founder Sabariganth Raja.' },
     loadComponent: () => import('./pages/team').then((m) => m.Team),
   },
   {
     path: 'faq',
     title: 'FAQ | Logistics & Manpower in Saudi Arabia | Velumaya',
-    data: { description: 'Answers to common questions about Velumaya Logistics LLC services, industries served, coverage across Saudi Arabia and how to request a quote.' },
+    data: { description: 'Answers to common questions about Velumaya Logistics Company services, industries served, coverage across Saudi Arabia and how to request a quote.' },
     loadComponent: () => import('./pages/faq').then((m) => m.Faq),
   },
   {
     path: 'contact',
-    title: 'Contact Us | Velumaya Logistics LLC, Saudi Arabia',
-    data: { description: 'Contact Velumaya Logistics LLC to discuss your logistics and manpower requirements in Saudi Arabia. Our team responds promptly.' },
+    title: 'Contact Us | Velumaya Logistics Company, Saudi Arabia',
+    data: { description: 'Contact Velumaya Logistics Company to discuss your logistics and manpower requirements in Saudi Arabia. Our team responds promptly.' },
     loadComponent: () => import('./pages/contact').then((m) => m.Contact),
   },
   { path: '**', redirectTo: '' },
