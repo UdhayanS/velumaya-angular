@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TEAM } from '../data/site.data';
 import { Reveal } from '../shared/reveal';
+import { CountryTextPipe } from '../shared/country-text.pipe';
 
 @Component({
   selector: 'app-team-section',
-  imports: [Reveal],
+  imports: [Reveal, CountryTextPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="section--pad">
@@ -12,7 +13,7 @@ import { Reveal } from '../shared/reveal';
         <div class="section-heading">
           <span>{{ t.eyebrow }}</span>
           <h2>{{ t.title }}</h2>
-          <p>{{ t.subtitle }}</p>
+          <p>{{ t.subtitle | countryText }}</p>
         </div>
         @for (m of t.members; track m.name) {
           <div class="member" reveal>
@@ -21,7 +22,7 @@ import { Reveal } from '../shared/reveal';
               <span class="role">{{ m.role }}</span>
               <h3>{{ m.name }}</h3>
               <div class="line-dec"></div>
-              @for (p of m.bio; track $index) { <p>{{ p }}</p> }
+              @for (p of m.bio; track $index) { <p>{{ p | countryText }}</p> }
             </div>
           </div>
         }

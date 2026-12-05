@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { COVERAGE, NAV, SERVICES, SITE } from '../data/site.data';
+import { COVERAGE, NAV, SERVICES } from '../data/site.data';
 import { Icon } from '../shared/icon';
+import { CountryContext } from '../shared/country-context';
 
 @Component({
   selector: 'app-footer',
@@ -11,36 +12,38 @@ import { Icon } from '../shared/icon';
     <footer>
       <div class="container footer__grid">
         <div>
-          <a routerLink="/" class="logo"><img src="images/logo-trim.png" alt="Velumaya logo"><span>{{ site.brand }}</span></a>
-          <p>Reliable logistics and manpower consulting solutions for businesses across Saudi Arabia.</p>
+          <a [routerLink]="country.path()" class="logo"><img src="images/logo-trim.png" alt="Velumaya logo"><span>{{ site.companyName }}</span></a>
+          <p>Reliable logistics and manpower consulting solutions for businesses across {{ site.countryName }}.</p>
         </div>
         <div>
           <h4>Quick Links</h4>
           <ul>
-            @for (n of nav; track n.path) { <li><a [routerLink]="n.path">{{ n.label }}</a></li> }
-            <li><a routerLink="/contact">Contact</a></li>
+            @for (n of nav; track n.path) { <li><a [routerLink]="country.path(n.path === '/' ? '' : n.path)">{{ n.label }}</a></li> }
+            <li><a [routerLink]="country.path('contact')">Contact</a></li>
           </ul>
         </div>
         <div>
           <h4>Services</h4>
           <ul>
-            @for (s of services; track s.num) { <li><a routerLink="/services">{{ s.title }}</a></li> }
+            @for (s of services; track s.num) { <li><a [routerLink]="country.path('services')">{{ s.title }}</a></li> }
           </ul>
         </div>
         <div>
           <h4>Contact</h4>
           <ul class="contact">
-            <li><app-icon name="pin" />{{ site.location }}</li>
-            @if (site.phone) { <li><app-icon name="phone" /><a [href]="'tel:' + site.phone.replaceAll(' ', '')">{{ site.phone }}</a></li> }
-            <li><app-icon name="mail" /><a [href]="'mailto:' + site.email">{{ site.email }}</a></li>
+            <li><app-icon name="pin" />{{ site.address }}</li>
+            @if (site.phone) { <li><app-icon name="phone" />{{ site.phone }}</li> }
+            @if (site.whatsapp) { <li><app-icon name="phone" />{{ site.whatsapp }}</li> }
+            <li><app-icon name="mail" />{{ site.email }}</li>
             <li><app-icon name="linkedin" /><a [href]="site.linkedin" target="_blank" rel="noopener noreferrer">Follow us on LinkedIn</a></li>
           </ul>
         </div>
       </div>
       <div class="sub">
         <div class="container sub__inner">
-          <span>Serving {{ coverage.slice(0, 4).join(' · ') }} &amp; more</span>
-          <span>Copyright &copy; {{ site.year }} | {{ site.name }}</span>
+          <span>{{ site.code === 'saudi' ? 'Serving ' + coverage.slice(0, 4).join(' · ') + ' & more' : '[Dubai service coverage to be provided]' }}</span>
+          <span>{{ site.flag }} {{ site.countryName }} · {{ site.currency }}</span>
+          <span>Copyright &copy; {{ site.year }} | {{ site.companyName }}</span>
         </div>
       </div>
     </footer>
@@ -64,7 +67,8 @@ import { Icon } from '../shared/icon';
   `,
 })
 export class Footer {
-  site = SITE;
+  country = inject(CountryContext);
+  get site() { return { ...this.country.country(), year: new Date().getFullYear() }; }
   nav = NAV;
   services = SERVICES;
   coverage = COVERAGE;

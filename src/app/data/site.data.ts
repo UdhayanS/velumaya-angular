@@ -3,21 +3,6 @@
  * re-worded for Saudi Arabia. Items marked NEW are additions for the redesign.
  */
 
-export const SITE = {
-  name: 'Velumaya Logistics Company',
-  brand: 'Velu Maya',
-  url: 'https://www.velumaya.com',
-  email: 'info@velumaya.com',
-  linkedin: 'https://www.linkedin.com/company/velumaya-logistics/',
-  // TODO: the old site only had a UAE (+971) number. Add the Saudi number here, e.g. '+966 5X XXX XXXX'.
-  phone: '' as string,
-  city: 'Dammam',
-  country: 'Saudi Arabia',
-  location: 'Dammam, Saudi Arabia',
-  mapQuery: 'Dammam, Saudi Arabia',
-  year: new Date().getFullYear(),
-};
-
 export const NAV = [
   { label: 'Home', path: '/' },
   { label: 'About', path: '/about' },

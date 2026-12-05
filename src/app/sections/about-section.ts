@@ -1,29 +1,31 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ABOUT } from '../data/site.data';
 import { Icon } from '../shared/icon';
 import { Reveal } from '../shared/reveal';
+import { CountryTextPipe } from '../shared/country-text.pipe';
+import { CountryContext } from '../shared/country-context';
 
 @Component({
   selector: 'app-about-section',
-  imports: [RouterLink, Icon, Reveal],
+  imports: [RouterLink, Icon, Reveal, CountryTextPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="section--pad" style="padding-top: 110px">
       <div class="container split">
         <div reveal>
           <span class="eyebrow">{{ a.eyebrow }}</span>
-          <h2>{{ a.title }}</h2>
+          <h2>{{ a.title | countryText }}</h2>
           <div class="line-dec"></div>
-          @for (p of a.paragraphs; track $index) { <p>{{ p }}</p> }
+          @for (p of a.paragraphs; track $index) { <p>{{ p | countryText }}</p> }
           <ul>
             @for (pt of a.points; track pt) { <li><app-icon name="check" />{{ pt }}</li> }
           </ul>
-          <a routerLink="/about" class="btn">Learn More <app-icon name="arrow" /></a>
+          <a [routerLink]="country.path('about')" class="btn">Learn More <app-icon name="arrow" /></a>
         </div>
         <div reveal [delay]="0.15" class="media">
           <img src="images/transport-logistics-concept.jpg" alt="Logistics operations overview" loading="lazy">
-          <span class="badge"><app-icon name="pin" />{{ a.badge }}</span>
+          <span class="badge"><app-icon name="pin" />{{ a.badge | countryText }}</span>
         </div>
       </div>
     </section>
@@ -43,4 +45,5 @@ import { Reveal } from '../shared/reveal';
 })
 export class AboutSection {
   a = ABOUT;
+  country = inject(CountryContext);
 }

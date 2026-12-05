@@ -3,6 +3,8 @@ import { EMAILJS } from '../data/emailjs.config';
 
 export interface Enquiry {
   name: string;
+  country: string;
+  company: string;
   phone: string;
   email: string;
   service: string;
@@ -21,13 +23,16 @@ export class Mailer {
     // Variable names must match the {{placeholders}} in the EmailJS templates.
     const params = {
       from_name: e.name,
+      country: e.country,
+      country_name: e.country,
+      company_name: e.company,
       phone_number: e.phone || 'Not provided',
       email: e.email,
       reply_to: e.email,
       service: e.service || 'General enquiry',
       subject: e.subject || 'Website enquiry',
       message: e.message,
-      submitted_at: new Date().toLocaleString('en-GB', { timeZone: 'Asia/Riyadh', dateStyle: 'medium', timeStyle: 'short' }) + ' (KSA)',
+      submitted_at: new Date().toLocaleString('en-GB', { timeZone: e.country.includes('Dubai') ? 'Asia/Dubai' : 'Asia/Riyadh', dateStyle: 'medium', timeStyle: 'short' }) + (e.country.includes('Dubai') ? ' (UAE)' : ' (KSA)'),
     };
 
     await emailjs.send(EMAILJS.serviceId, EMAILJS.notifyTemplateId, params, opts);

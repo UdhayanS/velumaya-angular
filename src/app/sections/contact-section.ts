@@ -3,15 +3,17 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { DomSanitizer } from '@angular/platform-browser';
 import { EMAILJS } from '../data/emailjs.config';
-import { CONTACT, ENQUIRY_TYPES, SITE } from '../data/site.data';
+import { CONTACT, ENQUIRY_TYPES } from '../data/site.data';
 import { Icon } from '../shared/icon';
 import { Mailer } from '../shared/mailer';
 import { Reveal } from '../shared/reveal';
+import { CountryContext } from '../shared/country-context';
+import { CountryTextPipe } from '../shared/country-text.pipe';
 
 /** Contact block: details + form + map. The form sends through EmailJS (see Mailer). */
 @Component({
   selector: 'app-contact-section',
-  imports: [FormsModule, Icon, Reveal],
+  imports: [FormsModule, Icon, Reveal, CountryTextPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="section--pad">
@@ -20,22 +22,26 @@ import { Reveal } from '../shared/reveal';
           <span class="eyebrow">{{ c.eyebrow }}</span>
           <h2>{{ c.title }}</h2>
           <h3>{{ c.subtitle }}</h3>
-          <p>{{ c.text }}</p>
+          <p>{{ c.text | countryText }}</p>
           <ul class="list">
-            <li><span><app-icon name="pin" /></span><div><small>Location</small>{{ site.location }}</div></li>
-            @if (site.phone) {
+            <li><span><app-icon name="pin" /></span><div><small>Location</small>{{ site.address }}</div></li>
+            @if (site.phone && !site.phone.startsWith('[')) {
               <li><span><app-icon name="phone" /></span><div><small>Phone</small><a [href]="'tel:' + site.phone.replaceAll(' ', '')">{{ site.phone }}</a></div></li>
-            }
-            <li><span><app-icon name="mail" /></span><div><small>Email</small><a [href]="'mailto:' + site.email">{{ site.email }}</a></div></li>
-            <li><span><app-icon name="linkedin" /></span><div><small>LinkedIn</small><a [href]="site.linkedin" target="_blank" rel="noopener noreferrer">Velumaya Logistics</a></div></li>
+            } @else if (site.phone) { <li><span><app-icon name="phone" /></span><div><small>Phone</small>{{ site.phone }}</div></li> }
+            @if (site.whatsapp) { <li><span><app-icon name="phone" /></span><div><small>WhatsApp</small>{{ site.whatsapp }}</div></li> }
+            <li><span><app-icon name="mail" /></span><div><small>Email</small>{{ site.email }}</div></li>
+            <li><span><app-icon name="pin" /></span><div><small>Currency</small>{{ site.currency }}</div></li>
+            @if (site.legalDetails) { <li><span><app-icon name="shield" /></span><div><small>Legal details</small>{{ site.legalDetails }}</div></li> }
+            <li><span><app-icon name="linkedin" /></span><div><small>LinkedIn</small><a [href]="site.linkedin" target="_blank" rel="noopener noreferrer">{{ site.companyName }}</a></div></li>
           </ul>
         </div>
 
         <form class="form" reveal [delay]="0.15" (ngSubmit)="send()" #f="ngForm">
           <div class="row">
             <label>Full Name<input name="name" [(ngModel)]="name" required></label>
-            <label>Phone Number<input name="phone" type="tel" autocomplete="tel" [(ngModel)]="phone" placeholder="+966 ..."></label>
+            <label>Phone Number<input name="phone" type="tel" autocomplete="tel" [(ngModel)]="phone" [placeholder]="site.code === 'saudi' ? '+966 ...' : '+971 ...'"></label>
           </div>
+          <label>Country<input name="country" [ngModel]="site.countryName" readonly></label>
           <label>Email Address<input name="email" type="email" autocomplete="email" [(ngModel)]="email" required email></label>
           <label>Service
             <select name="service" [(ngModel)]="service">
@@ -50,11 +56,11 @@ import { Reveal } from '../shared/reveal';
             {{ status() === 'sending' ? 'Sending…' : 'Send Message' }} <app-icon name="send" />
           </button>
           @if (status() === 'sent') { <p class="ok" role="status">Thank you! Your message has been sent.{{ autoReply ? ' We have emailed you a confirmation and' : ' We' }} will reply shortly.</p> }
-          @if (status() === 'error') { <p class="err" role="alert">Sorry, we could not send your message. Please try again or email us at <a [href]="'mailto:' + site.email">{{ site.email }}</a>.</p> }
+          @if (status() === 'error') { <p class="err" role="alert">Sorry, we could not send your message. Please try again or contact us at {{ site.email }}.</p> }
         </form>
       </div>
 
-      @if (showMap()) {
+      @if (showMap() && site.mapQuery) {
         <div class="map" reveal><iframe title="Map" loading="lazy" [src]="mapUrl" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       }
     </section>
@@ -87,7 +93,8 @@ import { Reveal } from '../shared/reveal';
 })
 export class ContactSection implements OnInit {
   showMap = input(true);
-  site = SITE;
+  country = inject(CountryContext);
+  get site() { return this.country.country(); }
   c = CONTACT;
   types = ENQUIRY_TYPES;
   name = '';
@@ -99,9 +106,8 @@ export class ContactSection implements OnInit {
   trap = '';
   autoReply = !!EMAILJS.autoReplyTemplateId;
   status = signal<'idle' | 'sending' | 'sent' | 'error'>('idle');
-  mapUrl = inject(DomSanitizer).bypassSecurityTrustResourceUrl(
-    `https://www.google.com/maps?q=${encodeURIComponent(SITE.mapQuery)}&output=embed`,
-  );
+  private sanitizer = inject(DomSanitizer);
+  get mapUrl() { return this.sanitizer.bypassSecurityTrustResourceUrl(`https://www.google.com/maps?q=${encodeURIComponent(this.site.mapQuery)}&output=embed`); }
   private route = inject(ActivatedRoute);
   private mailer = inject(Mailer);
 
@@ -125,6 +131,8 @@ export class ContactSection implements OnInit {
     try {
       await this.mailer.send({
         name: this.name.trim(),
+        country: this.site.countryName,
+        company: this.site.companyName,
         phone: this.phone.trim(),
         email: this.email.trim(),
         service: this.service,

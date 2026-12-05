@@ -30,6 +30,9 @@ jobs:
       - name: Build Angular
         run: npx ng build --configuration production --base-href /
 
+      - name: Add GitHub Pages deep-link fallback
+        run: cp dist/velumaya-angular/browser/index.html dist/velumaya-angular/browser/404.html
+
       - name: Upload build output
         uses: actions/upload-pages-artifact@v3
         with:

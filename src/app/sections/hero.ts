@@ -3,22 +3,24 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { ENQUIRY_TYPES, HERO } from '../data/site.data';
 import { Icon } from '../shared/icon';
+import { CountryContext } from '../shared/country-context';
+import { CountryTextPipe } from '../shared/country-text.pipe';
 
 @Component({
   selector: 'app-hero',
-  imports: [FormsModule, RouterLink, Icon],
+  imports: [FormsModule, RouterLink, Icon, CountryTextPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="banner" [style.background-image]="bg">
       <div class="container">
         <div class="caption">
           <div class="line-dec"></div>
-          <span class="eyebrow">{{ hero.eyebrow }}</span>
-          <h1>{{ hero.title }}</h1>
-          <p>{{ hero.subtitle }}</p>
+          <span class="eyebrow">{{ hero.eyebrow | countryText }}</span>
+          <h1>{{ hero.title | countryText }}</h1>
+          <p>{{ hero.subtitle | countryText }}</p>
           <div class="actions">
-            <a routerLink="/services" class="btn">Our Services <app-icon name="arrow" /></a>
-            <a routerLink="/contact" class="btn btn--ghost">Contact Us</a>
+            <a [routerLink]="country.path('services')" class="btn">Our Services <app-icon name="arrow" /></a>
+            <a [routerLink]="country.path('contact')" class="btn btn--ghost">Contact Us</a>
           </div>
         </div>
 
@@ -62,6 +64,7 @@ export class Hero {
   // Relative url so it follows <base href> (the site is served from a sub-path on GitHub Pages).
   bg = 'linear-gradient(105deg, rgba(7, 20, 38, 0.88) 15%, rgba(7, 20, 38, 0.45)), url(images/logistics-professional-overseeing-trucking-fleet.jpg)';
   hero = HERO;
+  country = inject(CountryContext);
   types = ENQUIRY_TYPES;
   name = '';
   contact = '';
@@ -69,6 +72,6 @@ export class Hero {
   private router = inject(Router);
 
   go() {
-    this.router.navigate(['/contact'], { queryParams: { name: this.name, contact: this.contact, service: this.service } });
+    this.router.navigate([this.country.country().code, 'contact'], { queryParams: { name: this.name, contact: this.contact, service: this.service } });
   }
 }

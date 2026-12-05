@@ -1,18 +1,20 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { CountryContext } from '../shared/country-context';
+import { CountryTextPipe } from '../shared/country-text.pipe';
 
 /** Inner-page hero: template banner styling, shorter. */
 @Component({
   selector: 'app-page-banner',
-  imports: [RouterLink],
+  imports: [RouterLink, CountryTextPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="banner" [style.background-image]="'linear-gradient(rgba(7,20,38,.72), rgba(7,20,38,.72)), url(' + image() + ')'">
       <div class="container">
         <div class="line-dec"></div>
         <h1>{{ title() }}</h1>
-        <p>{{ subtitle() }}</p>
-        <div class="crumbs"><a routerLink="/">Home</a> / <span>{{ title() }}</span></div>
+        <p>{{ subtitle() | countryText }}</p>
+        <div class="crumbs"><a [routerLink]="country.path()">Home</a> / <span>{{ title() | countryText }}</span></div>
       </div>
     </section>
   `,
@@ -25,6 +27,7 @@ import { RouterLink } from '@angular/router';
   `,
 })
 export class PageBanner {
+  country = inject(CountryContext);
   title = input.required<string>();
   subtitle = input('');
   image = input('images/truck-shipping-port.jpg');

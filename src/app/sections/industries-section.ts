@@ -2,18 +2,19 @@ import { isPlatformBrowser } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, OnInit, PLATFORM_ID, inject, viewChild } from '@angular/core';
 import { INDUSTRIES } from '../data/site.data';
 import { Icon } from '../shared/icon';
+import { CountryTextPipe } from '../shared/country-text.pipe';
 
 /** Template "popular places" carousel, restyled as industries. Native scroll-snap + arrows + auto-advance. */
 @Component({
   selector: 'app-industries-section',
-  imports: [Icon],
+  imports: [Icon, CountryTextPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="industries">
       <div class="container-fluid">
         <div class="section-heading">
           <span>Industries We Serve</span>
-          <h2>Solutions across every sector of the Kingdom</h2>
+          <h2>{{ "Solutions across every sector of the Kingdom" | countryText }}</h2>
         </div>
         <div class="wrap" (mouseenter)="paused = true" (mouseleave)="paused = false">
           <button type="button" class="arrow arrow--l" aria-label="Previous" (click)="scroll(-1)"><app-icon name="left" /></button>

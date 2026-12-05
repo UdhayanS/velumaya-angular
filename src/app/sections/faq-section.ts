@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { FAQS } from '../data/site.data';
 import { Reveal } from '../shared/reveal';
+import { CountryTextPipe } from '../shared/country-text.pipe';
 
 /** Template accordion (one open at a time). `limit` shows a subset on the home page. */
 @Component({
   selector: 'app-faq-section',
-  imports: [Reveal],
+  imports: [Reveal, CountryTextPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="band">
@@ -19,9 +20,9 @@ import { Reveal } from '../shared/reveal';
           @for (f of items(); track f.q; let i = $index) {
             <li reveal [delay]="i * 0.06" [class.open]="openIdx() === i">
               <button type="button" [attr.aria-expanded]="openIdx() === i" (click)="openIdx.set(openIdx() === i ? -1 : i)">
-                {{ f.q }}<i></i>
+                {{ f.q | countryText }}<i></i>
               </button>
-              <div class="body"><div><p>{{ f.a }}</p></div></div>
+              <div class="body"><div><p>{{ f.a | countryText }}</p></div></div>
             </li>
           }
         </ul>

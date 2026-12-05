@@ -1,32 +1,34 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { COVERAGE, WHY } from '../data/site.data';
 import { Icon } from '../shared/icon';
 import { Reveal } from '../shared/reveal';
+import { CountryContext } from '../shared/country-context';
+import { CountryTextPipe } from '../shared/country-text.pipe';
 
 /** "Why Velumaya" reasons plus Saudi service-area chips. */
 @Component({
   selector: 'app-why-section',
-  imports: [Icon, Reveal],
+  imports: [Icon, Reveal, CountryTextPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="section--pad">
       <div class="container">
         <div class="section-heading">
           <span>Why Velumaya</span>
-          <h2>A partner that understands the Saudi market</h2>
+          <h2>{{ 'A partner that understands the Saudi market' | countryText }}</h2>
         </div>
         <div class="grid grid-4">
           @for (w of why; track w.title; let i = $index) {
             <div class="why" reveal [delay]="i * 0.1">
               <app-icon [name]="w.icon" />
               <h3>{{ w.title }}</h3>
-              <p>{{ w.text }}</p>
+              <p>{{ w.text | countryText }}</p>
             </div>
           }
         </div>
 
         <div class="coverage" reveal>
-          <div class="cov-head"><app-icon name="pin" /><div><h3>Where we operate</h3><p>Major cities and industrial hubs across Saudi Arabia</p></div></div>
+          <div class="cov-head"><app-icon name="pin" /><div><h3>Where we operate</h3><p>{{ coverageText | countryText }}</p></div></div>
           <ul>@for (c of coverage; track c) { <li>{{ c }}</li> }</ul>
         </div>
       </div>
@@ -48,6 +50,8 @@ import { Reveal } from '../shared/reveal';
   `,
 })
 export class WhySection {
+  country = inject(CountryContext);
   why = WHY;
-  coverage = COVERAGE;
+  get coverage() { return this.country.country().code === 'saudi' ? COVERAGE : ['[Dubai service coverage to be confirmed]']; }
+  get coverageText() { return this.country.country().code === 'saudi' ? 'Major cities and industrial hubs across Saudi Arabia' : '[Dubai service coverage to be confirmed]'; }
 }

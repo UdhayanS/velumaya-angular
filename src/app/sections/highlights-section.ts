@@ -2,11 +2,12 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { HIGHLIGHTS } from '../data/site.data';
 import { Icon } from '../shared/icon';
 import { Reveal } from '../shared/reveal';
+import { CountryTextPipe } from '../shared/country-text.pipe';
 
 /** Template "service-item" bordered boxes. */
 @Component({
   selector: 'app-highlights-section',
-  imports: [Icon, Reveal],
+  imports: [Icon, Reveal, CountryTextPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section>
@@ -15,7 +16,7 @@ import { Reveal } from '../shared/reveal';
           <article class="item" reveal [delay]="i * 0.12">
             <div class="icon"><app-icon [name]="h.icon" /></div>
             <h3>{{ h.title }}</h3>
-            <p>{{ h.text }}</p>
+            <p>{{ h.text | countryText }}</p>
           </article>
         }
       </div>

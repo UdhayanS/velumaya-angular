@@ -1,17 +1,19 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CTA } from '../data/site.data';
 import { Icon } from '../shared/icon';
+import { CountryContext } from '../shared/country-context';
+import { CountryTextPipe } from '../shared/country-text.pipe';
 
 @Component({
   selector: 'app-cta-band',
-  imports: [RouterLink, Icon],
+  imports: [RouterLink, Icon, CountryTextPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="cta">
       <div class="container inner">
-        <div><h3>{{ cta.text }}</h3><p>{{ cta.sub }}</p></div>
-        <a routerLink="/contact" class="btn btn--ghost">Contact Us <app-icon name="arrow" /></a>
+        <div><h3>{{ cta.text | countryText }}</h3><p>{{ cta.sub | countryText }}</p></div>
+        <a [routerLink]="country.path('contact')" class="btn btn--ghost">Contact Us <app-icon name="arrow" /></a>
       </div>
     </section>
   `,
@@ -24,4 +26,5 @@ import { Icon } from '../shared/icon';
 })
 export class CtaBand {
   cta = CTA;
+  country = inject(CountryContext);
 }

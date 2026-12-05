@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SERVICES } from '../data/site.data';
 import { Icon } from '../shared/icon';
 import { Reveal } from '../shared/reveal';
+import { CountryContext } from '../shared/country-context';
 
 /** Template "featured places" cards on a grey band, used for the eight services. */
 @Component({
@@ -30,7 +31,7 @@ import { Reveal } from '../shared/reveal';
                 @if (detailed()) {
                   <ul>@for (b of s.bullets; track b) { <li><app-icon name="check" />{{ b }}</li> }</ul>
                 }
-                <a routerLink="/contact" [queryParams]="{ service: s.title }" class="more">Request a quote <app-icon name="arrow" /></a>
+                <a [routerLink]="country.path('contact')" [queryParams]="{ service: s.title }" class="more">Request a quote <app-icon name="arrow" /></a>
               </div>
             </article>
           }
@@ -56,6 +57,7 @@ import { Reveal } from '../shared/reveal';
   `,
 })
 export class ServicesSection {
+  country = inject(CountryContext);
   items = SERVICES;
   detailed = input(false);
 }
